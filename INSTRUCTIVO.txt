@@ -1,0 +1,38 @@
+CASA 2 — Instalación y vinculación
+==================================
+Esta entrega es una aplicación web instalable, sin servidor propio, sin VPN y sin equipo adicional en la propiedad. Los accesos mediante Atajos abren las aplicaciones originales; todavía no hay integración directa de Dahua, Yuicam, portón ni bomba. No hay estados simulados ni se almacenan contraseñas. La opción de video exige un enlace HTTPS compatible y autorizado, no una dirección RTSP o número de serie P2P.
+
+PARA PUBLICAR (una sola vez, desde la Mac)
+1. Descomprime el ZIP y abre la carpeta CASA_WEB_V2.
+2. En GitHub crea un repositorio público vacío, por ejemplo casa-web. No subas datos de Daniel, credenciales ni enlaces privados. El código no contiene esos datos.
+3. Sube todos los archivos de esta carpeta al repositorio (index.html debe quedar en la raíz). También puedes usar Terminal:
+   cd [arrastra la carpeta descomprimida a Terminal]
+   git init -b main
+   git add .
+   git commit -m "CASA 2"
+   git remote add origin [URL HTTPS del nuevo repositorio]
+   git push -u origin main
+   Sustituye los textos entre corchetes. Si no tienes autenticación GitHub configurada, puedes subir los archivos desde su web.
+4. En GitHub, Settings > Pages > Build and deployment > Deploy from a branch > main > / (root) > Save.
+5. Copia el enlace HTTPS que aparezca en Pages. Envíalo a Daniel. No se ha publicado ningún enlace desde ChatGPT.
+
+PARA DANIEL — IPHONE
+1. Abrir el enlace en Safari. Compartir > Añadir a pantalla de inicio > Abrir como app web (si aparece) > Añadir.
+2. En la aplicación Atajos, tocar +, agregar la acción «Abrir app», seleccionar iDMSS Plus (o la aplicación Dahua que ya usa) y guardar con el nombre CASA Dahua.
+3. Repetir con Yuicam, usando el nombre CASA Yuicam.
+4. Abrir CASA > Cámaras > Vincular en cada sistema. Los nombres están precargados. Guardar vínculo y tocar Abrir aplicación. Si iOS pregunta si permite abrir Atajos, aceptar. Si el enlace no se abre desde la app web instalada, probar desde Safari; la compatibilidad de ese salto aún debe probarse en el iPhone real.
+5. Para el portón y la bomba, esperar a identificar las aplicaciones. Luego se puede repetir el procedimiento con los nombres CASA Portón y CASA Bomba.
+Los controles y el video siguen funcionando en las aplicaciones originales, con sus cuentas actuales. CASA no puede comprobar si una app se abrió o si un equipo está conectado.
+
+ANDROID
+Abrir la URL en Chrome > menú > Instalar aplicación o Añadir a pantalla de inicio. En Ajustes se pueden registrar enlaces HTTPS compatibles de los fabricantes; no se han verificado enlaces específicos para los cuatro equipos. Atajos es exclusivo de iPhone. La reproducción directa depende del navegador y formato.
+
+PRUEBA LOCAL (opcional, no es requisito de instalación)
+Desde la carpeta: python3 -m http.server 8080
+Abrir http://localhost:8080 en la Mac. Ctrl+C detiene la prueba. La Mac no necesita quedar encendida una vez publicado el sitio en Internet.
+
+PENDIENTES
+- Verificar compatibilidad del grabador Dahua con integración remota de terceros y forma de autorización.
+- Identificar modelos y opciones de Yuicam.
+- Identificar aplicaciones del portón y bomba.
+- Probar instalación y apertura de Atajos en iPhone real. No se ha comprobado la conexión con equipos físicos.
